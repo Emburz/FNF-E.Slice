@@ -1,4 +1,3 @@
 # Friday Night Funkin E-Slice
-Also known as engine slice, this is an engine with various random features
 
-insert some bullshit here please thank you
+FNF E-Slice is an engine based on Psych Engine with more features.
