@@ -5,7 +5,7 @@ import backend.Highscore;
 import backend.Song;
 
 import flixel.util.FlxStringUtil;
-import lime.app.Application
+import lime.app.Application;
 import states.StoryMenuState;
 import states.FreeplayState;
 import options.OptionsState;
