@@ -4,7 +4,8 @@ import flixel.FlxG;
 import openfl.text.TextField;
 import openfl.text.TextFormat;
 import openfl.system.System;
-
+var maxFPS = 0;
+var maxMEM = '0';
 /**
 	The FPS class provides an easy-to-use monitor to display
 	the current frame rate of an OpenFL project
@@ -33,7 +34,7 @@ class FPSCounter extends TextField
 		currentFPS = 0;
 		selectable = false;
 		mouseEnabled = false;
-		defaultTextFormat = new TextFormat("_sans", 14, color);
+		defaultTextFormat = new TextFormat("vcr.ttf", 14, color);
 		autoSize = LEFT;
 		multiline = true;
 		text = "FPS: ";
@@ -62,11 +63,21 @@ class FPSCounter extends TextField
 
 	public dynamic function updateText():Void { // so people can override it in hscript
 		text = 'FPS: ${currentFPS}'
-		+ '\nMemory: ${flixel.util.FlxStringUtil.formatBytes(memoryMegas)}';
+		+ '/${maxFPS}'+'\nMemory: ${flixel.util.FlxStringUtil.formatBytes(memoryMegas)}' + '/${maxMEM}';
 
 		textColor = 0xFFFFFFFF;
+		
 		if (currentFPS < FlxG.drawFramerate * 0.5)
 			textColor = 0xFFFF0000;
+
+		if (currentFPS >= maxFPS)
+		{
+			maxFPS = currentFPS;
+		}
+		if (flixel.util.FlxStringUtil.formatBytes(memoryMegas) >= maxMEM)
+		{
+			maxMEM = flixel.util.FlxStringUtil.formatBytes(memoryMegas);
+		}
 	}
 
 	inline function get_memoryMegas():Float

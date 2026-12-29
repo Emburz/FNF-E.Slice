@@ -3,7 +3,7 @@ package substates;
 import backend.WeekData;
 import backend.Highscore;
 import backend.Song;
-
+import flash.system.System;
 import flixel.util.FlxStringUtil;
 import lime.app.Application;
 import states.StoryMenuState;
@@ -33,7 +33,15 @@ class PauseSubState extends MusicBeatSubstate
 	override function create()
 	{
 		if(Difficulty.list.length < 2) menuItemsOG.remove('Change Difficulty'); //No need to change difficulty if there is only one!
-		if(PlayState.isStoryMode = true) menuItemsOG.remove('Quit to Freeplay'); //remove the freeplay bs does this work idk
+		if(PlayState.isStoryMode == true)
+		{
+			trace('started in story mode');
+			menuItemsOG.remove('Quit to Freeplay');
+		} else
+		{
+			trace('started in freeplay mode');
+			menuItemsOG.remove('Quit to Story Mode');
+		}
 		if(PlayState.chartingMode)
 		{
 			menuItemsOG.insert(2, 'Leave Charting Mode');
@@ -316,7 +324,7 @@ class PauseSubState extends MusicBeatSubstate
 						FlxG.sound.music.time = pauseMusic.time;
 					}
 					OptionsState.onPlayState = true;
-				case "Quit to Story Menu":
+				case "Quit to Story Mode":
 					#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
 					PlayState.deathCounter = 0;
 					PlayState.seenCutscene = false;
